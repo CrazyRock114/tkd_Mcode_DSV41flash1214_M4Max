@@ -75,9 +75,9 @@ npm run preview      # 本地预览生产构建 http://127.0.0.1:4173
    - `/assets/*`：`Cache-Control: public, max-age=31536000, immutable`（带哈希文件名）
    - 平台另自动附加 `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` 与 `Access-Control-Allow-Origin: *`；后者是 Vercel 对静态响应的默认头，不在 `vercel.json` 配置中（配置未设置 CORS 头）。站点为公开静态资源、无凭据接口，接受该默认头。
 6. 线上验证状态（2026-12-19）：
-   - 已验证：上述线上 curl 结果；GitHub Actions CI 已实际运行（见下）。
-   - 未验证：线上真实浏览器内的完整交互流程（品势 / 实战 / 考级 / 规则馆 / 移动端）只在本地 `vite preview` 测过，未在公网站点上重跑；线上 Slow 4G FCP 未重测（下方性能数据为本地 `vite preview` 模拟）；Safari / Firefox / 真机未测。
-   - CI 记录：`.github/workflows/ci.yml` 在 2026-12-19 首次推送后自动触发，Unit tests 步骤失败——`test/deploy.test.mjs` 断言了未入库的内部审计文档 `AUDIT_REPORT_2026-12-17.md`（已被 `.gitignore` 排除），已移除该断言并改为断言 robots 的 `Sitemap:` 行。
+   - 已验证：上述线上 curl 结果；GitHub Actions CI 已实际运行；Chrome（1440×900，无节流，单次采样）实际打开线上首页——标题与 3D 场景渲染正常，6 个 hash 路由（`#/home`、`#/poomsae`、`#/train`、`#/sparring`、`#/rules`、`#/profile`）均正常切换并有对应标题，控制台 0 条消息，外部请求 0，真实网络 FCP 2,844 ms。
+   - 未验证：线上的具体交互流程（点击开始考核、对练出招、韩语朗读、视频外链打开等）只在本地 `vite preview` 测过，未在公网站点上逐项重跑；线上 Slow 4G 模拟 FCP 未重测（下方性能数据仍为本地 `vite preview` 模拟）；Safari / Firefox / 真机未测。
+   - CI 记录：`.github/workflows/ci.yml` 在 2026-12-19 首次推送后自动触发，Unit tests 步骤失败——`test/deploy.test.mjs` 断言了未入库的内部审计文档 `AUDIT_REPORT_2026-12-17.md`（已被 `.gitignore` 排除），已移除该断言并改为断言 robots 的 `Sitemap:` 行；第二次运行（提交 `78df248`）Unit tests 与 Production build check 全部通过（25 s）。
 
 ## 项目结构
 
@@ -114,8 +114,8 @@ AUDIT_REPORT_2026-12-17.md / DEV_AGENT_REFERENCE_2026-12-17.md / THIRD_PARTY_REV
 - **数据存储**：进度 / 设置 / 每日任务保存在本地浏览器 localStorage，回放保存在 sessionStorage；清除站点数据会丢失；无跨设备同步。
 - **回放压缩**：超过 300 KB 时抽稀帧并丢弃部分低优先级事件（`meta.trimmed` 标记；关键得分 / 回合事件保留，部分统计由补偿逻辑补回）。
 - **浏览器支持**：需要支持 ES Modules 与 WebGL 的现代浏览器；仅 Chrome（macOS）实测，Safari / Firefox / iOS / Android 真机未验证。
-- **性能**：为本地 `vite preview` + Chrome CDP 模拟数据；Slow 4G 模拟下 FCP 约 1.85–1.87 s，未达 1.5 s 目标；真实公网与真机未测。
-- **部署与 CI**：已发布到 Vercel（`https://tkd-mcode-dsv41flash1214-m4max.vercel.app`，2026-12-19）；线上仅做 curl 级验证（状态码 / 响应头 / rewrite / 缓存头），未在线上重跑浏览器全流程与性能测量；GitHub Actions CI 已实际运行（首次失败原因与修正见「部署清单」第 6 条）。
+- **性能**：Slow 4G 模拟 FCP 约 1.85–1.87 s（本地 `vite preview` + Chrome CDP），未达 1.5 s 目标；线上真实网络（本机出网、无节流、单次采样）FCP 2,844 ms，同样未达 1.5 s 目标；真机未测。
+- **部署与 CI**：已发布到 Vercel（`https://tkd-mcode-dsv41flash1214-m4max.vercel.app`，2026-12-19）；线上做了 curl 级验证（静态文件 / rewrite / 响应头 / 缓存头）与一次 Chrome 冒烟（首页 + 6 个路由渲染、0 控制台消息、0 外部请求、真实网络 FCP 2,844 ms 单次采样），未在线上逐项重跑具体交互流程；GitHub Actions CI 已实际运行（首次失败原因与修正见「部署清单」第 6 条）。
 - **测试**：Node 单元测试为主，无自动化浏览器 E2E；变异检查在 `/tmp` 副本执行，脚本未随仓库分发。
 
 ## 国际化（i18n）评估（仅评估，未实施）
