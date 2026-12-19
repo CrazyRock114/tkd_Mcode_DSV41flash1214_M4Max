@@ -15,8 +15,10 @@ DEV_AGENT_REFERENCE_2026-12-17.md
 THIRD_PARTY_REVIEW_NeonExtraSwarm_2026-12-17.md
 
 # 本地环境 / 日志 / 系统文件
+.vercel
 .vercel/
 .env
 .env.*
+.env*
 *.log
 .DS_Store

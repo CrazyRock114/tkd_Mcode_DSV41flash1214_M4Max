@@ -43,9 +43,10 @@ npm run preview      # 本地预览生产构建 http://127.0.0.1:4173
 
 ## 性能与资源预算
 
-最近一次本地构建（2026-12-18，Vite 7.3.8，`npm run build`）实测；带哈希的资源名随构建变化，重新构建后以新文件为准：
+最近一次本地构建（2026-12-19，Vite 7.3.8，`npm run build`）；带哈希的资源名随构建变化，重新构建后以新文件为准：
 
-- 产物：`dist/` 总计 1,354,433 B（≈1.35 MB）。JS 共 5 个 chunk，原始大小最大 486,047 B（< 500 kB 告警线），gzip 合计 304,706 B：`index` 167,759 B · `three` 78,436 B · `three-core` 51,477 B · `postprocessing` 4,429 B · `three-addons` 2,605 B；CSS 131,630 B（gzip 26,039 B）；`index.html` 8,024 B（gzip 2.57 kB）；`og-image.png` 187,602 B；`sitemap.xml` 558 B；`llms.txt` 1,090 B；`robots.txt` 23 B。
+- 产物：`dist/` 总计 1,354,640 B（≈1.35 MB）。JS 共 5 个 chunk，原始大小最大 486,047 B（< 500 kB 告警线），gzip 合计 304,706 B：`index` 167,759 B · `three` 78,436 B · `three-core` 51,477 B · `postprocessing` 4,429 B · `three-addons` 2,605 B；CSS 131,630 B（gzip 26,039 B）；`index.html` 8,098 B（gzip 2.58 kB）；`og-image.png` 187,602 B；`sitemap.xml` 619 B；`llms.txt` 1,090 B；`robots.txt` 95 B。
+- 说明：2026-12-19 把 `og:url` / `og:image` / `twitter:image` / `sitemap.xml` / `robots.txt` 的占位域名替换为线上 Vercel 域名后，`index.html` 增加 74 B、`sitemap.xml` 与 `robots.txt` 同步变化；下方 FCP / 首屏负载为 2026-12-18 构建（`index.html` 8,024 B / gzip 2,572 B）的实测值，未在该次元数据替换后重测。
 - 未调高 `chunkSizeWarningLimit`（保持 Vite 默认 500 kB 告警线）。
 - 首屏请求（无节流实测，1365×768）：6 个同源资源，编码后负载合计 333,317 B（JS gzip 304,706 B + CSS 26,039 B + HTML 2,572 B），浏览器统计总传输 335,417 B（含响应头）。**外部请求 0**；FontFace 0（CSS 无 `@font-face`、无外部字体、无 `@import`）。国技院视频缩略图只在打开对应品势知识卡并滚动到可见区域后才请求 `i.ytimg.com`（1 条）。
 - 渲染阻塞资源：HTML + 1 个样式表（约 28.6 kB gzip）；5 个 JS 模块为 `type="module"`（deferred）+ `modulepreload`，不阻塞渲染。
@@ -57,34 +58,36 @@ npm run preview      # 本地预览生产构建 http://127.0.0.1:4173
 - 页面级懒加载评估（未实施）：当前 5 个 chunk 均低于 500 kB 告警线，首屏 JS gzip ≈ 305 kB；若把 `src/ui/*` 各视图改为按路由动态导入，可进一步减少首屏 JS，但需要重构路由挂载（当前为静态导入）并增加视图加载态，本轮不做。
 - 局限：以上为本地 `vite preview` + Chrome CDP 模拟数据；真实公网、真机与其它浏览器未测。
 
-## 部署清单（平台无关）
+## 部署清单（已在 Vercel 上线）
+
+线上地址：**https://tkd-mcode-dsv41flash1214-m4max.vercel.app**（2026-12-19 部署；Vercel 项目 `paul89114-9157s-projects/tkd-mcode-dsv41flash1214-m4max`，已关联 GitHub 仓库 `CrazyRock114/tkd_Mcode_DSV41flash1214_M4Max` 的 `main` 分支；平台构建 Vite 7.3.8 / Node.js 26.x）。
 
 1. 构建：`npm ci && npm test && npm run build`，发布 `dist/` 目录到任意 HTTPS 静态托管。
-2. 路由：本作使用 hash 路由（`#/home` 等），服务器无需 rewrite 也能工作。若希望无扩展名路径回退到 `index.html`，可用 `vercel.json` 中的 `rewrites` 示例（仅匹配无扩展名路径，不会吞掉 `robots.txt`、`llms.txt`、`sitemap.xml`、`og-image.png` 及 `assets/*` 等静态文件）。`vercel.json` 只是 Vercel 示例配置，其他平台请按等价规则配置。
-3. 部署后必须替换的占位 / 相对 URL（当前没有正式域名）：
-   - `index.html`：`og:url`（现为 `./`）与 `og:image`、`twitter:image`（现为 `./og-image.png`）改为绝对 URL（如 `https://<你的域名>/` 与 `https://<你的域名>/og-image.png`），社交平台爬虫通常要求绝对 URL。
-   - `public/sitemap.xml`：把 `<loc>` 中的占位域名 `https://taegeuk-arena.example.com/` 替换为实际域名，并按需更新 `<lastmod>`。
-   - （可选）`public/robots.txt` 增加 `Sitemap: https://<你的域名>/sitemap.xml`。
-4. 静态文件核对（本地已用 `vite preview` 逐条 curl 验证；线上未验证）：
-   - `/robots.txt` → 200 `text/plain`，内容未被 `index.html` 吞掉；`/llms.txt` → 200 `text/plain`。
-   - `/sitemap.xml` → 200 `text/xml`；`/og-image.png` → 200 `image/png`（1200×630）。
-   - 未知无扩展名路径（如 `/unknown/route`）→ 200 `text/html`，内容与 `/` 一致。
-5. 响应头（`vercel.json` 示例，含 ≥3 项安全头）：
+2. 路由：本作使用 hash 路由（`#/home` 等），服务器无需 rewrite 也能工作。`vercel.json` 中的 `rewrites` 仅匹配无扩展名路径，不会吞掉 `robots.txt`、`llms.txt`、`sitemap.xml`、`og-image.png` 及 `assets/*` 等静态文件（线上已实测，见第 4 条）；其他平台请按等价规则配置。
+3. 域名相关元数据：`index.html` 的 `og:url` / `og:image` / `twitter:image`、`public/sitemap.xml` 的 `<loc>`、`public/robots.txt` 的 `Sitemap:` 均已指向上述 Vercel 生产域名。若绑定自定义域名，这三处需同步替换。
+4. 静态文件核对（2026-12-19 对线上生产域名逐条 curl 实测）：
+   - `/` → 200 `text/html; charset=utf-8`；`/unknown/route` → 200 `text/html`，内容与 `/` 一致（rewrite 生效，静态文件未被吞）。
+   - `/robots.txt` → 200 `text/plain`；`/llms.txt` → 200 `text/plain`；`/sitemap.xml` → 200 `application/xml`；`/og-image.png` → 200 `image/png`（187,602 B）。
+   - `/assets/index-ck97i6Nc.js` → 200 `application/javascript`（486,047 B），`Cache-Control: public, max-age=31536000, immutable`。
+5. 线上响应头（`vercel.json` 配置 + 平台默认）：
    - `X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`、`X-Frame-Options: SAMEORIGIN`
    - `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'`
    - `/assets/*`：`Cache-Control: public, max-age=31536000, immutable`（带哈希文件名）
-   - 未设置 `Access-Control-Allow-Origin: *`。
-6. 线上验证状态：**未验证**——未实际发布到公网，也未在 Vercel 上运行；`vite preview` 不会应用 `vercel.json` 的响应头 / rewrite（本地仅用临时静态服务器另行验证过 CSP 与安全头，不计作线上验证）。
+   - 平台另自动附加 `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` 与 `Access-Control-Allow-Origin: *`；后者是 Vercel 对静态响应的默认头，不在 `vercel.json` 配置中（配置未设置 CORS 头）。站点为公开静态资源、无凭据接口，接受该默认头。
+6. 线上验证状态（2026-12-19）：
+   - 已验证：上述线上 curl 结果；GitHub Actions CI 已实际运行（见下）。
+   - 未验证：线上真实浏览器内的完整交互流程（品势 / 实战 / 考级 / 规则馆 / 移动端）只在本地 `vite preview` 测过，未在公网站点上重跑；线上 Slow 4G FCP 未重测（下方性能数据为本地 `vite preview` 模拟）；Safari / Firefox / 真机未测。
+   - CI 记录：`.github/workflows/ci.yml` 在 2026-12-19 首次推送后自动触发，Unit tests 步骤失败——`test/deploy.test.mjs` 断言了未入库的内部审计文档 `AUDIT_REPORT_2026-12-17.md`（已被 `.gitignore` 排除），已移除该断言并改为断言 robots 的 `Sitemap:` 行。
 
 ## 项目结构
 
 ```
-index.html                  单页入口（含 OG/Twitter 元数据、noscript）
+index.html                  单页入口（OG/Twitter 元数据指向线上绝对 URL）
 vite.config.js              Vite 构建配置（three 分包；不设 chunkSizeWarningLimit）
-vercel.json                 示例部署配置（SPA rewrite + 安全头 + 静态资源缓存）
+vercel.json                 Vercel 部署配置（SPA rewrite + 安全头 + 静态资源缓存；已在线上验证）
 LICENSE                     MIT 许可证（原创代码与内容；第三方资料除外）
-.gitignore                  排除依赖、构建产物、第三方研究资料与内部文档
-public/                     原样复制的静态资源：robots.txt、llms.txt、sitemap.xml、og-image.png
+.gitignore                  排除依赖、构建产物、.vercel / .env*、第三方研究资料与内部文档
+public/                     静态资源：robots.txt（含 Sitemap）、llms.txt、sitemap.xml、og-image.png
 src/
   main.js                   启动、hash 路由、场景切换、自动画质接入
   styles.css                全局样式（含响应式）
@@ -95,11 +98,11 @@ src/
 test/                       node:test 单元测试（*.test.mjs）
 scripts/                    校验脚本（verify-kukkiwon-oembed.mjs）
 verification/               校验原始存档（kukkiwon-oembed-2026-12-17.json）
-research/                   规则与品势研究资料（既有文件，原样保留）
-preview/                    历史预览截图（既有文件，原样保留）
+research/                   公开仓库仅含 research/wt_rules_2026-06.txt（规则原文测试夹具）；其余第三方研究资料已被 .gitignore 排除，不随仓库分发
+preview/                    本地历史预览截图（已被 .gitignore 排除，不随仓库分发）
 AUDIT_REPORT_2026-12-17.md / DEV_AGENT_REFERENCE_2026-12-17.md / THIRD_PARTY_REVIEW_NeonExtraSwarm_2026-12-17.md
-                            既有审计 / 参考 / 第三方评审文档（原样保留）
-.github/workflows/ci.yml    CI 工作流（本地编写，未在 GitHub 实际运行）
+                            本地内部审计 / 参考 / 评审文档（已被 .gitignore 排除，不随仓库分发）
+.github/workflows/ci.yml    CI 工作流（已在 GitHub Actions 实际运行）
 ```
 
 ## 已知限制与未验证项
@@ -112,7 +115,7 @@ AUDIT_REPORT_2026-12-17.md / DEV_AGENT_REFERENCE_2026-12-17.md / THIRD_PARTY_REV
 - **回放压缩**：超过 300 KB 时抽稀帧并丢弃部分低优先级事件（`meta.trimmed` 标记；关键得分 / 回合事件保留，部分统计由补偿逻辑补回）。
 - **浏览器支持**：需要支持 ES Modules 与 WebGL 的现代浏览器；仅 Chrome（macOS）实测，Safari / Firefox / iOS / Android 真机未验证。
 - **性能**：为本地 `vite preview` + Chrome CDP 模拟数据；Slow 4G 模拟下 FCP 约 1.85–1.87 s，未达 1.5 s 目标；真实公网与真机未测。
-- **部署与 CI**：未实际发布到公网；`vercel.json` 未在 Vercel 上验证；`.github/workflows/ci.yml` 未在 GitHub 实际运行。
+- **部署与 CI**：已发布到 Vercel（`https://tkd-mcode-dsv41flash1214-m4max.vercel.app`，2026-12-19）；线上仅做 curl 级验证（状态码 / 响应头 / rewrite / 缓存头），未在线上重跑浏览器全流程与性能测量；GitHub Actions CI 已实际运行（首次失败原因与修正见「部署清单」第 6 条）。
 - **测试**：Node 单元测试为主，无自动化浏览器 E2E；变异检查在 `/tmp` 副本执行，脚本未随仓库分发。
 
 ## 国际化（i18n）评估（仅评估，未实施）

@@ -1,6 +1,6 @@
 name: CI
 
-# 注意：此工作流为本地编写，尚未在 GitHub Actions 上实际运行过（未验证）。
+# 已在 GitHub Actions 实际运行（2026-12-19 首次运行失败：部署测试断言了未入库的内部审计文档，已移除该断言）。
 on:
   push:
   pull_request:

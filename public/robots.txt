@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://tkd-mcode-dsv41flash1214-m4max.vercel.app/sitemap.xml

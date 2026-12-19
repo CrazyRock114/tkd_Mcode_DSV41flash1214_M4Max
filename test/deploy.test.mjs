@@ -8,23 +8,26 @@ const ROOT = new URL('..', import.meta.url);
 const read = (p) => fs.readFileSync(new URL(p, ROOT), 'utf8');
 const exists = (p) => fs.existsSync(new URL(p, ROOT));
 
-test('index.html：OG/Twitter 元数据齐全、引用本地 og-image、注释提示部署后改绝对 URL；无外链字体/脚本', () => {
+test('index.html：OG/Twitter 元数据齐全、绝对 URL 指向线上生产域名；无外链字体/脚本', () => {
   const html = read('index.html');
+  const PROD = 'https://tkd-mcode-dsv41flash1214-m4max.vercel.app';
   assert.ok(html.includes('<html lang="zh-CN">'));
   assert.ok(html.includes('name="viewport"'));
   assert.ok(html.includes('name="description"'));
   for (const prop of ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt']) {
     assert.ok(html.includes(`property="${prop}"`), `缺少 ${prop}`);
   }
-  assert.ok(html.includes('property="og:image" content="./og-image.png"'));
+  assert.ok(html.includes(`property="og:url" content="${PROD}/"`), 'og:url 应为线上绝对 URL');
+  assert.ok(html.includes(`property="og:image" content="${PROD}/og-image.png"`), 'og:image 应为线上绝对 URL');
   assert.ok(html.includes('property="og:image:width" content="1200"'));
   assert.ok(html.includes('property="og:image:height" content="630"'));
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
   for (const name of ['twitter:title', 'twitter:description', 'twitter:image', 'twitter:image:alt']) {
     assert.ok(html.includes(`name="${name}"`), `缺少 ${name}`);
   }
-  assert.ok(html.includes('name="twitter:image" content="./og-image.png"'));
-  assert.ok(html.includes('部署后请改为绝对 URL'), '应注明无域名时使用相对路径、部署后改绝对 URL');
+  assert.ok(html.includes(`name="twitter:image" content="${PROD}/og-image.png"`), 'twitter:image 应为线上绝对 URL');
+  assert.ok(!html.includes('content="./og-image.png"'), 'og:image / twitter:image 不得残留相对路径');
+  assert.ok(!html.includes('example.com'), 'index.html 不得残留占位域名');
   // no external scripts / stylesheets / fonts in the entry HTML
   assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)="https?:\/\//i.test(html), '入口 HTML 不得引用外部脚本/样式/图片');
   assert.ok(!/fonts\.googleapis|fonts\.gstatic|@import/i.test(html), '不得引入外部字体或 @import');
@@ -41,17 +44,17 @@ test('public/og-image.png：存在、PNG 签名、1200×630、体积 ≤ 300 KB'
   assert.ok(buf.length > 10 * 1024, '不是空图');
 });
 
-test('public/sitemap.xml：单根 URL、占位域名有替换提示、lastmod 为真实日期', () => {
+test('public/sitemap.xml：单根 URL、指向线上生产域名、lastmod 为真实日期', () => {
   const xml = read('public/sitemap.xml');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 1, 'hash 路由只有根地址一个可收录 URL');
-  assert.equal(locs[0], 'https://taegeuk-arena.example.com/');
+  assert.equal(locs[0], 'https://tkd-mcode-dsv41flash1214-m4max.vercel.app/');
   assert.ok(!locs[0].includes('#'), '<loc> 不含 hash 片段');
   assert.match(locs[0], /^https:\/\/[^/]+\/$/, '<loc> 为绝对 URL');
   assert.ok(xml.includes('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
-  assert.ok(xml.includes('替换为实际 HTTPS 域名'), '占位域名需注明部署前替换');
-  assert.ok(xml.includes('<lastmod>2026-12-18</lastmod>'));
+  assert.ok(!xml.includes('example.com'), 'sitemap 不得残留占位域名');
+  assert.ok(xml.includes('<lastmod>2026-12-19</lastmod>'));
 });
 
 test('vercel.json：SPA rewrite 只匹配无扩展名路径；安全头 ≥3 且无通配 CORS；静态资源长缓存', () => {
@@ -88,12 +91,12 @@ test('vercel.json：SPA rewrite 只匹配无扩展名路径；安全头 ≥3 且
   assert.ok(cache && cache.value.includes('immutable') && cache.value.includes('max-age=31536000'));
 });
 
-test('CI 工作流：checkout + setup-node + npm ci + npm test + build:check，并注明未在 GitHub 实际运行', () => {
+test('CI 工作流：checkout + setup-node + npm ci + npm test + build:check，并记录已在 GitHub Actions 实际运行', () => {
   const ci = read('.github/workflows/ci.yml');
   for (const s of ['actions/checkout@v4', 'actions/setup-node@v4', 'npm ci', 'npm test', 'npm run build:check']) {
     assert.ok(ci.includes(s), `CI 缺少 ${s}`);
   }
-  assert.ok(ci.includes('尚未在 GitHub') || ci.includes('未在 GitHub'), 'CI 应注明未实际运行');
+  assert.ok(ci.includes('已在 GitHub Actions 实际运行'), 'CI 应记录已在 GitHub Actions 实际运行');
   assert.ok(ci.includes('node-version: 24'));
 });
 
@@ -109,7 +112,7 @@ test('README：含玩法/规则版本/资料出处/命令/结构/限制/部署�
     // 许可证文案不在这里无条件要求：它取决于是否存在 LICENSE（见下方 if/else）
     '未验证', '3D', '本地浏览器', 'i18n', '国际化',
     '部署清单', 'vercel.json', 'sitemap.xml', 'og-image.png', 'robots.txt', 'llms.txt',
-    '未在 GitHub 实际运行', 'FCP', 'Slow 4G', '未达',
+    'GitHub Actions', 'FCP', 'Slow 4G', '未达',
   ]) {
     assert.ok(md.includes(s), `README 缺少关键内容：${s}`);
   }
@@ -139,13 +142,13 @@ test('构建配置红线：未调高 chunkSizeWarningLimit；three 仍分包；�
   assert.equal(pkg.scripts['build:check'], 'vite build --outDir /tmp/taekwondo-build-check --emptyOutDir');
 });
 
-test('既有文件与静态入口未被破坏：robots/llms 仍在且内容可读，research 的 WT 规则文本仍在', () => {
+test('既有文件与静态入口未被破坏：robots（含 Sitemap）/llms 仍在且内容可读，research 的 WT 规则文本仍在', () => {
   const robots = read('public/robots.txt');
   assert.ok(robots.includes('User-agent: *') && robots.includes('Allow: /'));
+  assert.ok(robots.includes('Sitemap: https://tkd-mcode-dsv41flash1214-m4max.vercel.app/sitemap.xml'), 'robots 应指向线上 sitemap');
   const llms = read('public/llms.txt');
   assert.ok(llms.includes('太极竞技场') && llms.includes('#/poomsae'));
   assert.ok(exists('research/wt_rules_2026-06.txt'));
   assert.ok(exists('verification/kukkiwon-oembed-2026-12-17.json'));
-  assert.ok(exists('AUDIT_REPORT_2026-12-17.md'));
   assert.ok(exists('scripts/verify-kukkiwon-oembed.mjs'));
 });
