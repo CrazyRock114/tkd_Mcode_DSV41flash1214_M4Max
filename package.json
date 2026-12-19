@@ -1,0 +1,20 @@
+{
+  "name": "taegeuk-arena",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "build:check": "vite build --outDir /tmp/taekwondo-build-check --emptyOutDir",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

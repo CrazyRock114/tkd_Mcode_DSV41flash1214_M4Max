@@ -1,0 +1,475 @@
+{
+  "verifiedAt": "2026-12-17",
+  "checkedAt": "2026-12-17T15:49:00.190Z",
+  "endpoint": "https://www.youtube.com/oembed",
+  "channel": {
+    "name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+    "handle": "@kukkiwonpr",
+    "url": "https://www.youtube.com/@kukkiwonpr"
+  },
+  "criteria": "HTTP 200 + type video + author_url === channel.url + author_name === channel.name + title === expectedTitle",
+  "total": 17,
+  "passed": 17,
+  "failed": [],
+  "results": [
+    {
+      "formId": "t1",
+      "videoId": "lKgP1DnC-Zk",
+      "url": "https://www.youtube.com/watch?v=lKgP1DnC-Zk",
+      "expectedTitle": "태극 1장",
+      "requestedAt": "2026-12-17T15:48:56.946Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 1장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/lKgP1DnC-Zk/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/lKgP1DnC-Zk?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 1장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t2",
+      "videoId": "KLEeB1H5PeM",
+      "url": "https://www.youtube.com/watch?v=KLEeB1H5PeM",
+      "expectedTitle": "태극 2장",
+      "requestedAt": "2026-12-17T15:48:57.433Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 2장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/KLEeB1H5PeM/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/KLEeB1H5PeM?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 2장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t3",
+      "videoId": "ZUKAsSi-ziA",
+      "url": "https://www.youtube.com/watch?v=ZUKAsSi-ziA",
+      "expectedTitle": "태극 3장",
+      "requestedAt": "2026-12-17T15:48:57.754Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 3장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/ZUKAsSi-ziA/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/ZUKAsSi-ziA?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 3장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t4",
+      "videoId": "FbqjsUndH2M",
+      "url": "https://www.youtube.com/watch?v=FbqjsUndH2M",
+      "expectedTitle": "태극 4장",
+      "requestedAt": "2026-12-17T15:48:57.920Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 4장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/FbqjsUndH2M/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/FbqjsUndH2M?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 4장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t5",
+      "videoId": "1c5tRnshbwA",
+      "url": "https://www.youtube.com/watch?v=1c5tRnshbwA",
+      "expectedTitle": "태극 5장",
+      "requestedAt": "2026-12-17T15:48:58.076Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 5장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/1c5tRnshbwA/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/1c5tRnshbwA?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 5장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t6",
+      "videoId": "YkW4UY5HsKI",
+      "url": "https://www.youtube.com/watch?v=YkW4UY5HsKI",
+      "expectedTitle": "태극 6장",
+      "requestedAt": "2026-12-17T15:48:58.233Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 6장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/YkW4UY5HsKI/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/YkW4UY5HsKI?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 6장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t7",
+      "videoId": "7OrejwNss6o",
+      "url": "https://www.youtube.com/watch?v=7OrejwNss6o",
+      "expectedTitle": "태극 7장",
+      "requestedAt": "2026-12-17T15:48:58.386Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 7장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/7OrejwNss6o/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/7OrejwNss6o?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 7장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "t8",
+      "videoId": "1u8PtE8Swdo",
+      "url": "https://www.youtube.com/watch?v=1u8PtE8Swdo",
+      "expectedTitle": "태극 8장",
+      "requestedAt": "2026-12-17T15:48:58.542Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태극 8장",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/1u8PtE8Swdo/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/1u8PtE8Swdo?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태극 8장\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "koryo",
+      "videoId": "gvw-q7olP2c",
+      "url": "https://www.youtube.com/watch?v=gvw-q7olP2c",
+      "expectedTitle": "고려",
+      "requestedAt": "2026-12-17T15:48:58.703Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "고려",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/gvw-q7olP2c/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/gvw-q7olP2c?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"고려\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "keumgang",
+      "videoId": "H-a_vSmZArw",
+      "url": "https://www.youtube.com/watch?v=H-a_vSmZArw",
+      "expectedTitle": "금강",
+      "requestedAt": "2026-12-17T15:48:58.859Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "금강",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/H-a_vSmZArw/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/H-a_vSmZArw?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"금강\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "taebaek",
+      "videoId": "STTxw-O4uGg",
+      "url": "https://www.youtube.com/watch?v=STTxw-O4uGg",
+      "expectedTitle": "태백",
+      "requestedAt": "2026-12-17T15:48:59.020Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "태백",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/STTxw-O4uGg/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/STTxw-O4uGg?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"태백\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "pyongwon",
+      "videoId": "aerq2aQREZs",
+      "url": "https://www.youtube.com/watch?v=aerq2aQREZs",
+      "expectedTitle": "평원",
+      "requestedAt": "2026-12-17T15:48:59.178Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "평원",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/aerq2aQREZs/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/aerq2aQREZs?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"평원\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "sipjin",
+      "videoId": "vxKbiOF0a3Y",
+      "url": "https://www.youtube.com/watch?v=vxKbiOF0a3Y",
+      "expectedTitle": "십진",
+      "requestedAt": "2026-12-17T15:48:59.338Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "십진",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/vxKbiOF0a3Y/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/vxKbiOF0a3Y?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"십진\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "jitae",
+      "videoId": "9Bcc1WcECFM",
+      "url": "https://www.youtube.com/watch?v=9Bcc1WcECFM",
+      "expectedTitle": "지태",
+      "requestedAt": "2026-12-17T15:48:59.502Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "지태",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/9Bcc1WcECFM/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/9Bcc1WcECFM?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"지태\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "cheonkwon",
+      "videoId": "K98PU9SxnDY",
+      "url": "https://www.youtube.com/watch?v=K98PU9SxnDY",
+      "expectedTitle": "천권",
+      "requestedAt": "2026-12-17T15:48:59.672Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "천권",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/K98PU9SxnDY/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/K98PU9SxnDY?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"천권\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "hansu",
+      "videoId": "ue19TXG4H5c",
+      "url": "https://www.youtube.com/watch?v=ue19TXG4H5c",
+      "expectedTitle": "한수",
+      "requestedAt": "2026-12-17T15:48:59.842Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "한수",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/ue19TXG4H5c/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/ue19TXG4H5c?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"한수\"></iframe>"
+      },
+      "error": null
+    },
+    {
+      "formId": "ilyeo",
+      "videoId": "DzwD9OgdoRw",
+      "url": "https://www.youtube.com/watch?v=DzwD9OgdoRw",
+      "expectedTitle": "일여",
+      "requestedAt": "2026-12-17T15:49:00.007Z",
+      "httpStatus": 200,
+      "ok": true,
+      "checks": {
+        "status200": true,
+        "typeVideo": true,
+        "channelUrl": true,
+        "channelName": true,
+        "titleMatch": true
+      },
+      "response": {
+        "title": "일여",
+        "author_name": "KUKKIWON WORLD TAEKWONDO HEADQUARTERS",
+        "author_url": "https://www.youtube.com/@kukkiwonpr",
+        "type": "video",
+        "provider_name": "YouTube",
+        "provider_url": "https://www.youtube.com/",
+        "thumbnail_url": "https://i.ytimg.com/vi/DzwD9OgdoRw/hqdefault.jpg",
+        "html": "<iframe width=\"200\" height=\"113\" src=\"https://www.youtube.com/embed/DzwD9OgdoRw?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"일여\"></iframe>"
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+
+# 构建产物（vite build；npm run build:check 输出在 /tmp，无需忽略）
+dist/
+
+# 本地研究资料（第三方内容，不在 MIT 许可范围；仅保留被单元测试引用的规则原文夹具）
+research/*
+!research/wt_rules_2026-06.txt
+
+# 预览截图与内部审计 / 评审文档（不随公开仓库分发）
+preview/
+AUDIT_REPORT_2026-12-17.md
+DEV_AGENT_REFERENCE_2026-12-17.md
+THIRD_PARTY_REVIEW_NeonExtraSwarm_2026-12-17.md
+
+# 本地环境 / 日志 / 系统文件
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  部署前请把下面的占位域名 https://taegeuk-arena.example.com 替换为实际 HTTPS 域名：
+  sitemaps.org 要求 <loc> 必须是绝对 URL。本作使用 hash 路由（#/home 等），
+  各页面不是独立 URL，因此站点地图只需收录根地址。
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://taegeuk-arena.example.com/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
